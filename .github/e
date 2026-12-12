@@ -19,28 +19,7 @@
 
 (setq *on:regkey* "HKEY_CURRENT_USER\\Software\\OpenNest\\AutoCAD")
 
-;; Remembered answers (reused as defaults on the next run)
-(if (not *on:qty*)     (setq *on:qty* 1))
-(if (not *on:sheets*)  (setq *on:sheets* 10))
-(if (not *on:spacing*) (setq *on:spacing* 0.0))
-(if (not *on:margin*)  (setq *on:margin* 0.0))
-(if (not *on:rot*)     (setq *on:rot* "Free"))
-(if (not *on:quality*) (setq *on:quality* "Normal"))
-(if (not *on:wall*)    (setq *on:wall* 120))
-(if (not *on:fill*)    (setq *on:fill* "No"))
-(if (not *on:block*)   (setq *on:block* "Yes"))
-(if (not *on:style*)   (setq *on:style* "Freeform"))
-(setq *on:engine* "physics")      ; engine of the next job: "physics" (Freeform) or "rows"
 
-;;; --------------------------------------------------------------------------
-;;; Locating opennest_job.exe
-;;; --------------------------------------------------------------------------
-
-(defun on:pick-exe (/ p)
-  (if (setq p (getfiled "Locate opennest_job.exe" "opennest_job.exe" "exe" 0))
-    (progn (vl-registry-write *on:regkey* "JobExe" p) p)))
-
-(defun on:exe-path (/ p)
   (cond
     ((and (setq p (vl-registry-read *on:regkey* "JobExe")) (findfile p)) p)
     ((setq p (findfile "opennest_job.exe"))
